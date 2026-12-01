@@ -1,0 +1,12 @@
+ESTIMATIVA CONCLUIDA
+Resultado da simulacao
+RENDA ESTIMADA
+R$ 1.381,03
+FAIXA PROVAVEL
+R$ 448,60 ate R$ 4.251,53
+ERRO MEDIO DO MODELO
++- R$ 528,32
+
+Estimativa gerada pelo modelo hibrido Mincer + CatBoost residual, com retransformacao via smearing. O intervalo provavel e calculado na escala logaritmica e convertido para renda mensal na escala original. Valores deflacionados pela propria base de treino (PNAD anual compatibilizada, 1992-2014); nao equivalem a reais correntes.
+
+Nova simulacao
