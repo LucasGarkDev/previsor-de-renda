@@ -1,0 +1,204 @@
+{
+  "codigos_validos_na_base": {
+    "raca_cor": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "ultimo_grau_frequentado": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "posicao_ocupacao": [
+      "1",
+      "2",
+      "3"
+    ],
+    "sigla_uf": [
+      "AC",
+      "AL",
+      "AM",
+      "AP",
+      "BA",
+      "CE",
+      "DF",
+      "ES",
+      "GO",
+      "MA",
+      "MG",
+      "MS",
+      "MT",
+      "PA",
+      "PB",
+      "PE",
+      "PI",
+      "PR",
+      "RJ",
+      "RN",
+      "RO",
+      "RR",
+      "RS",
+      "SC",
+      "SE",
+      "SP"
+    ]
+  },
+  "codigos_api_original_fora_da_base": {
+    "raca_cor": [],
+    "ultimo_grau_frequentado": [],
+    "posicao_ocupacao": [
+      "4"
+    ]
+  },
+  "codigos_api_corrigida_fora_da_base": {
+    "raca_cor": [],
+    "ultimo_grau_frequentado": [],
+    "posicao_ocupacao": [
+      "4"
+    ]
+  },
+  "uf_TO_na_base": false,
+  "atividade_ramo_negocio_semana": {
+    "pct_nulo_treino": 68.3501935183801,
+    "faixa_codigos": [
+      11,
+      902
+    ],
+    "codigos_11_a_25_presentes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ]
+  },
+  "campos_do_formulario_nao_usados_pelo_modelo": [
+    "total_pessoas",
+    "quantidade_comodos",
+    "quantidade_dormitorios",
+    "possui_agua_rede",
+    "tipo_esgoto",
+    "lixo_coletado",
+    "possui_iluminacao_eletrica",
+    "possui_geladeira",
+    "possui_tv",
+    "possui_fogao",
+    "possui_radio"
+  ],
+  "perfis": [
+    {
+      "perfil": "padrao_formulario",
+      "idade": 30,
+      "anos_estudo": 11,
+      "grau": "medio_completo",
+      "sexo": "masculino",
+      "raca": "parda",
+      "horas": 40,
+      "posicao": "empregado",
+      "carteira": true,
+      "uf": "ES",
+      "urbana": true,
+      "metro": false,
+      "previsao_mapeamento_original_rs": 2612.78,
+      "previsao_mapeamento_corrigido_rs": 1381.03,
+      "variacao_pct": -47.1,
+      "previsao_corrigido_ocupacao_atividade_nulas_rs": 1351.3,
+      "variacao_ocupacao_atividade_nulas_pct": -2.2
+    },
+    {
+      "perfil": "parda_empregada_sp",
+      "idade": 35,
+      "anos_estudo": 11,
+      "grau": "medio_completo",
+      "sexo": "feminino",
+      "raca": "parda",
+      "horas": 44,
+      "posicao": "empregado",
+      "carteira": true,
+      "uf": "SP",
+      "urbana": true,
+      "metro": true,
+      "previsao_mapeamento_original_rs": 2777.08,
+      "previsao_mapeamento_corrigido_rs": 1290.41,
+      "variacao_pct": -53.5,
+      "previsao_corrigido_ocupacao_atividade_nulas_rs": 1242.35,
+      "variacao_ocupacao_atividade_nulas_pct": -3.7
+    },
+    {
+      "perfil": "branco_conta_propria_superior",
+      "idade": 45,
+      "anos_estudo": 16,
+      "grau": "superior_completo",
+      "sexo": "masculino",
+      "raca": "branca",
+      "horas": 40,
+      "posicao": "conta_propria",
+      "carteira": false,
+      "uf": "RJ",
+      "urbana": true,
+      "metro": true,
+      "previsao_mapeamento_original_rs": 3384.66,
+      "previsao_mapeamento_corrigido_rs": 4325.67,
+      "variacao_pct": 27.8,
+      "previsao_corrigido_ocupacao_atividade_nulas_rs": 4320.47,
+      "variacao_ocupacao_atividade_nulas_pct": -0.1
+    },
+    {
+      "perfil": "preta_sem_carteira_fund_inc",
+      "idade": 28,
+      "anos_estudo": 5,
+      "grau": "fundamental_incompleto",
+      "sexo": "feminino",
+      "raca": "preta",
+      "horas": 40,
+      "posicao": "empregado",
+      "carteira": false,
+      "uf": "BA",
+      "urbana": true,
+      "metro": false,
+      "previsao_mapeamento_original_rs": 560.42,
+      "previsao_mapeamento_corrigido_rs": 377.49,
+      "variacao_pct": -32.6,
+      "previsao_corrigido_ocupacao_atividade_nulas_rs": 363.74,
+      "variacao_ocupacao_atividade_nulas_pct": -3.6
+    },
+    {
+      "perfil": "empregador_superior_pr",
+      "idade": 50,
+      "anos_estudo": 16,
+      "grau": "superior_completo",
+      "sexo": "masculino",
+      "raca": "branca",
+      "horas": 50,
+      "posicao": "empregador",
+      "carteira": false,
+      "uf": "PR",
+      "urbana": true,
+      "metro": false,
+      "previsao_mapeamento_original_rs": 3156.3,
+      "previsao_mapeamento_corrigido_rs": 4279.46,
+      "variacao_pct": 35.6,
+      "previsao_corrigido_ocupacao_atividade_nulas_rs": 4341.67,
+      "variacao_ocupacao_atividade_nulas_pct": 1.5
+    }
+  ]
+}

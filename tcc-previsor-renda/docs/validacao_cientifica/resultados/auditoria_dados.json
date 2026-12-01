@@ -1,0 +1,455 @@
+{
+  "contagens": [
+    {
+      "etapa": "Extração BigQuery (LIMIT 200000, ORDER BY RAND())",
+      "registros": 200000
+    },
+    {
+      "etapa": "Com alvo não nulo",
+      "registros": 175455
+    },
+    {
+      "etapa": "Após recorte por quantis 1%-99% do alvo",
+      "registros": 172003
+    },
+    {
+      "etapa": "Treino (70%)",
+      "registros": 120402
+    },
+    {
+      "etapa": "Validação (15%)",
+      "registros": 25800
+    },
+    {
+      "etapa": "Teste (15%)",
+      "registros": 25801
+    }
+  ],
+  "recorte_outliers": {
+    "quantil_inferior": 0.01,
+    "quantil_superior": 0.99,
+    "limite_inferior_rs": 56.0,
+    "limite_superior_rs": 9466.0,
+    "removidos_por_alvo_nulo": 24545,
+    "removidos_por_quantis": 3452,
+    "observacao": "Quantis calculados sobre a base consolidada inteira (antes da divisão)."
+  },
+  "soma_splits_confere": true,
+  "validacao_ano_por_id": {
+    "taxa_concordancia_uf": 0.986185,
+    "discordancias": 2763,
+    "discordancias_detalhe": [
+      {
+        "uf_id": 17,
+        "sigla_uf": "GO",
+        "n": 2763
+      }
+    ],
+    "interpretacao": "Todas as discordâncias correspondem ao código 17 (Tocantins) rotulado como GO: a base compatibilizada agrega TO a GO (TO foi criado em 1988). Após essa regra, a concordância é de 100%, o que valida o ano extraído do prefixo do id_domicilio.",
+    "concordancia_considerando_to_em_go": 1.0
+  },
+  "cobertura_temporal": {
+    "anos_na_extracao": [
+      1992,
+      1993,
+      1995,
+      1997,
+      1998,
+      1999,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015
+    ],
+    "anos_efetivos_modelagem": [
+      1992,
+      1993,
+      1995,
+      1997,
+      1998,
+      1999,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2011,
+      2012,
+      2013,
+      2014
+    ],
+    "anos_ausentes_entre_1992_2015": [
+      1994,
+      1996,
+      2000,
+      2010
+    ],
+    "observacao": "1994, 2000 e 2010 não possuem PNAD anual (1994: pesquisa não realizada; 2000 e 2010: anos censitários). Os registros de 2015 possuem alvo deflacionado 100% nulo e foram eliminados pelo filtro de quantis."
+  },
+  "independencia_domicilios": {
+    "domicilios_unicos_extracao": 192840,
+    "registros_extracao": 200000,
+    "registros_em_domicilio_repetido_extracao": 14133,
+    "domicilios_comuns_treino_teste": 1121,
+    "domicilios_comuns_treino_validacao": 1153,
+    "domicilios_comuns_validacao_teste": 273,
+    "linhas_teste_com_domicilio_no_treino": 1129,
+    "linhas_teste_identicas_a_linha_de_treino": 24,
+    "observacao": "O id_domicilio inclui o ano no prefixo; a PNAD anual não acompanha pessoas entre anos. Logo, a repetição de id_domicilio indica moradores distintos do mesmo domicílio no mesmo ano. A tabela extraída não contém identificador de pessoa (ordem), portanto não é possível verificar duplicação da mesma pessoa; linhas idênticas em todos os atributos são raras."
+  },
+  "hashes": [
+    {
+      "arquivo": "data/processed/v3/pnad_merged_v3.parquet",
+      "linhas": 200000,
+      "colunas": 18,
+      "md5_conteudo_pandas": "921c4dbd1a6b3f8530ca183db1022fa3",
+      "md5_arquivo": "0fec30776629225aaef64e8958694f3d",
+      "sha256_arquivo": "18383bd38176365492c93631e426714fe1d085172f1e8bf3240831f52dfea91d",
+      "tamanho_bytes": 3551923
+    },
+    {
+      "arquivo": "data/processed/v3/train.parquet",
+      "linhas": 120402,
+      "colunas": 24,
+      "md5_conteudo_pandas": "9ad102953dc68f7aa98500e731585464",
+      "md5_arquivo": "1c749dee08a5885bd07f1f2773478ef8",
+      "sha256_arquivo": "aee1cb627cc656fac47d3776ec756da4c3dfa7173bfd6fbe7ccd021052469285",
+      "tamanho_bytes": 2957973
+    },
+    {
+      "arquivo": "data/processed/v3/validation.parquet",
+      "linhas": 25800,
+      "colunas": 24,
+      "md5_conteudo_pandas": "28e13e755d9a0838955e970e798849d2",
+      "md5_arquivo": "9b8d45b50aee633b90668763efb8ad00",
+      "sha256_arquivo": "59d02af8ca33c1daea1751b57921792268a57b1fdd161abc0040c8555203991e",
+      "tamanho_bytes": 681720
+    },
+    {
+      "arquivo": "data/processed/v3/test.parquet",
+      "linhas": 25801,
+      "colunas": 24,
+      "md5_conteudo_pandas": "9630ddbb831589d2dd50c586b7201ab5",
+      "md5_arquivo": "d3cbb5b4170cdeb2826d2bbd35e2abc2",
+      "sha256_arquivo": "efd33377ae8a75f5d671538a035e314c5be3c4ef9034eb1cfd6c3e1b28601210",
+      "tamanho_bytes": 680574
+    },
+    {
+      "arquivo": "models/catboost_v5_global.joblib",
+      "md5_arquivo": "0540be70cd944c0a2cf271ce5480c6ca",
+      "sha256_arquivo": "f0d455906e6da48f575b057c16eeefd4ce4d994878f77e0a304635c9a33d3656",
+      "tamanho_bytes": 9533146
+    },
+    {
+      "arquivo": "models/mincer_hybrid_v1.pkl",
+      "md5_arquivo": "1da5be7c7e396e8c0531a963341956cf",
+      "sha256_arquivo": "dabdc43439cbc795dfac4c4cc50eaa7cdcd4502adb328c73207ad11b7b83989c",
+      "tamanho_bytes": 4436
+    },
+    {
+      "arquivo": "models/catboost_residual_v1.cbm",
+      "md5_arquivo": "0f55ddcf4a79d482720ab82e4abd914e",
+      "sha256_arquivo": "c45e7f9a5ed10c7250dbf8ae00852a69940b13f37c4bec644443b5f5c2900c9a",
+      "tamanho_bytes": 4711496
+    },
+    {
+      "arquivo": "models/smearing_hybrid_v1.pkl",
+      "md5_arquivo": "c81bbc4972ebf992735f8a3c7b684bcb",
+      "sha256_arquivo": "098b1909ce10811848778d173c69c08e7771078f6232f17391986dc1697e0eb6",
+      "tamanho_bytes": 117
+    },
+    {
+      "arquivo": "artifacts/mincer_v1/model.joblib",
+      "md5_arquivo": "9ef1329401a06cf41569adff953b0b18",
+      "sha256_arquivo": "a2437788d752ba9ed13f7eeeb7b0ca67b444e2e626fe7c06c864c30a9342d012",
+      "tamanho_bytes": 3531
+    },
+    {
+      "arquivo": "artifacts/mincer_v1/smearing.joblib",
+      "md5_arquivo": "9252bd82e9cf5f907b06e8f0b20f8193",
+      "sha256_arquivo": "73b28d9a9756060abda8e9f3e43d1b4f68e2de90186182a04f8ee04915172c37",
+      "tamanho_bytes": 117
+    },
+    {
+      "arquivo": "models/catboost_v6_global.joblib",
+      "md5_arquivo": "f3034fd625bbf229e6c56b5748f29295",
+      "sha256_arquivo": "186855cb6c2740951a742c52fd85985464bb7858fe1a1e291db2a9d96d796cef",
+      "tamanho_bytes": 9433791
+    }
+  ],
+  "hash_teste_reportado_confere": true,
+  "semantica_categorias_treino": {
+    "sexo": [
+      {
+        "codigo": "0",
+        "n": 47866,
+        "renda_mediana": 614.0,
+        "pct": 39.76
+      },
+      {
+        "codigo": "1",
+        "n": 72536,
+        "renda_mediana": 794.0,
+        "pct": 60.24
+      }
+    ],
+    "raca_cor": [
+      {
+        "codigo": "0",
+        "n": 315,
+        "renda_mediana": 676.0,
+        "pct": 0.26
+      },
+      {
+        "codigo": "2",
+        "n": 58633,
+        "renda_mediana": 859.0,
+        "pct": 48.7
+      },
+      {
+        "codigo": "4",
+        "n": 9260,
+        "renda_mediana": 622.5,
+        "pct": 7.69
+      },
+      {
+        "codigo": "6",
+        "n": 514,
+        "renda_mediana": 1317.0,
+        "pct": 0.43
+      },
+      {
+        "codigo": "8",
+        "n": 51671,
+        "renda_mediana": 600.0,
+        "pct": 42.92
+      },
+      {
+        "codigo": "None",
+        "n": 9,
+        "renda_mediana": 575.0,
+        "pct": 0.01
+      }
+    ],
+    "posicao_ocupacao": [
+      {
+        "codigo": "1",
+        "n": 86030,
+        "renda_mediana": 705.0,
+        "pct": 71.45
+      },
+      {
+        "codigo": "2",
+        "n": 29302,
+        "renda_mediana": 603.0,
+        "pct": 24.34
+      },
+      {
+        "codigo": "3",
+        "n": 5070,
+        "renda_mediana": 2089.0,
+        "pct": 4.21
+      }
+    ],
+    "ultimo_grau_frequentado": [
+      {
+        "codigo": "1",
+        "n": 15097,
+        "renda_mediana": 559.0,
+        "pct": 12.54,
+        "anos_estudo_mediana": 3.0
+      },
+      {
+        "codigo": "2",
+        "n": 3173,
+        "renda_mediana": 797.0,
+        "pct": 2.64,
+        "anos_estudo_mediana": 7.0
+      },
+      {
+        "codigo": "3",
+        "n": 1962,
+        "renda_mediana": 1251.0,
+        "pct": 1.63,
+        "anos_estudo_mediana": 11.0
+      },
+      {
+        "codigo": "4",
+        "n": 36615,
+        "renda_mediana": 594.0,
+        "pct": 30.41,
+        "anos_estudo_mediana": 5.0
+      },
+      {
+        "codigo": "5",
+        "n": 32072,
+        "renda_mediana": 806.0,
+        "pct": 26.64,
+        "anos_estudo_mediana": 11.0
+      },
+      {
+        "codigo": "6",
+        "n": 12611,
+        "renda_mediana": 2009.0,
+        "pct": 10.47,
+        "anos_estudo_mediana": 15.0
+      },
+      {
+        "codigo": "7",
+        "n": 844,
+        "renda_mediana": 2574.0,
+        "pct": 0.7,
+        "anos_estudo_mediana": 17.0
+      },
+      {
+        "codigo": "8",
+        "n": 456,
+        "renda_mediana": 325.0,
+        "pct": 0.38,
+        "anos_estudo_mediana": 0.0
+      },
+      {
+        "codigo": "9",
+        "n": 226,
+        "renda_mediana": 358.5,
+        "pct": 0.19,
+        "anos_estudo_mediana": 0.0
+      },
+      {
+        "codigo": "None",
+        "n": 17346,
+        "renda_mediana": 535.0,
+        "pct": 14.41,
+        "anos_estudo_mediana": 8.0
+      }
+    ],
+    "regiao": [
+      {
+        "codigo": "1",
+        "n": 11744,
+        "renda_mediana": 644.0,
+        "pct": 9.75
+      },
+      {
+        "codigo": "2",
+        "n": 33243,
+        "renda_mediana": 510.0,
+        "pct": 27.61
+      },
+      {
+        "codigo": "3",
+        "n": 38832,
+        "renda_mediana": 819.0,
+        "pct": 32.25
+      },
+      {
+        "codigo": "4",
+        "n": 21004,
+        "renda_mediana": 881.0,
+        "pct": 17.44
+      },
+      {
+        "codigo": "5",
+        "n": 15579,
+        "renda_mediana": 751.0,
+        "pct": 12.94
+      }
+    ],
+    "zona_urbana": [
+      {
+        "codigo": "0",
+        "n": 13092,
+        "renda_mediana": 475.0,
+        "pct": 10.87
+      },
+      {
+        "codigo": "1",
+        "n": 92125,
+        "renda_mediana": 753.0,
+        "pct": 76.51
+      },
+      {
+        "codigo": "None",
+        "n": 15185,
+        "renda_mediana": 605.0,
+        "pct": 12.61
+      }
+    ],
+    "possui_carteira_assinada": [
+      {
+        "codigo": "0",
+        "n": 29183,
+        "renda_mediana": 454.0,
+        "pct": 24.24
+      },
+      {
+        "codigo": "1",
+        "n": 46922,
+        "renda_mediana": 805.0,
+        "pct": 38.97
+      },
+      {
+        "codigo": "None",
+        "n": 44297,
+        "renda_mediana": 813.0,
+        "pct": 36.79
+      }
+    ],
+    "sabe_ler_escrever": [
+      {
+        "codigo": "0",
+        "n": 9456,
+        "renda_mediana": 359.5,
+        "pct": 7.85
+      },
+      {
+        "codigo": "1",
+        "n": 110946,
+        "renda_mediana": 744.0,
+        "pct": 92.15
+      }
+    ],
+    "trabalhou_semana": [
+      {
+        "codigo": "1",
+        "n": 120402,
+        "renda_mediana": 705.0,
+        "pct": 100.0
+      }
+    ],
+    "posicao_x_carteira": [
+      {
+        "posicao_ocupacao": "1",
+        "0": 29183,
+        "1": 46922,
+        "None": 9925
+      },
+      {
+        "posicao_ocupacao": "2",
+        "0": 0,
+        "1": 0,
+        "None": 29302
+      },
+      {
+        "posicao_ocupacao": "3",
+        "0": 0,
+        "1": 0,
+        "None": 5070
+      }
+    ]
+  }
+}

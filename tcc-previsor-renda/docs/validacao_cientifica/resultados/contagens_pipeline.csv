@@ -1,0 +1,7 @@
+etapa,registros
+"Extração BigQuery (LIMIT 200000, ORDER BY RAND())",200000
+Com alvo não nulo,175455
+Após recorte por quantis 1%-99% do alvo,172003
+Treino (70%),120402
+Validação (15%),25800
+Teste (15%),25801

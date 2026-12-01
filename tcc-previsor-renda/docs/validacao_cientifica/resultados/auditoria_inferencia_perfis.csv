@@ -1,0 +1,6 @@
+perfil,idade,anos_estudo,grau,sexo,raca,horas,posicao,carteira,uf,urbana,metro,previsao_mapeamento_original_rs,previsao_mapeamento_corrigido_rs,variacao_pct,previsao_corrigido_ocupacao_atividade_nulas_rs,variacao_ocupacao_atividade_nulas_pct
+padrao_formulario,30,11,medio_completo,masculino,parda,40,empregado,True,ES,True,False,2612.78,1381.03,-47.1,1351.3,-2.2
+parda_empregada_sp,35,11,medio_completo,feminino,parda,44,empregado,True,SP,True,True,2777.08,1290.41,-53.5,1242.35,-3.7
+branco_conta_propria_superior,45,16,superior_completo,masculino,branca,40,conta_propria,False,RJ,True,True,3384.66,4325.67,27.8,4320.47,-0.1
+preta_sem_carteira_fund_inc,28,5,fundamental_incompleto,feminino,preta,40,empregado,False,BA,True,False,560.42,377.49,-32.6,363.74,-3.6
+empregador_superior_pr,50,16,superior_completo,masculino,branca,50,empregador,False,PR,True,False,3156.3,4279.46,35.6,4341.67,1.5
