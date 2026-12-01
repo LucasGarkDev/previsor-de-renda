@@ -1,0 +1,18 @@
+# Ambiente usado na auditoria científica de 01/12/2026 (Python 3.10.12, .venv local).
+# Necessário para o pipeline de dados, o treinamento e os scripts de
+# ml_pipeline/src/validacao/. A API em Docker usa requirements.txt.
+catboost==1.2.8
+scikit-learn==1.7.2
+pandas==2.3.2
+numpy==2.2.6
+scipy==1.15.3
+pyarrow==21.0.0
+joblib==1.5.2
+matplotlib==3.10.6
+fastapi==0.128.0
+uvicorn==0.40.0
+pydantic==2.12.5
+httpx==0.28.1
+# Apenas para a extração no BigQuery (consulta paga; requer autenticação GCP):
+google-cloud-bigquery==3.38.0
+db-dtypes==1.4.3

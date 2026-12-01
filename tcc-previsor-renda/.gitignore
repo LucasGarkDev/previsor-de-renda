@@ -93,3 +93,15 @@ htmlcov/
 # BigQuery exports temporários
 ############################
 **/bigquery_exports/
+
+############################
+# Exceções versionadas
+############################
+# Artefatos mínimos do modelo híbrido usado pela API (≈ 4,5 KB; o Dockerfile copia models/)
+!models/mincer_hybrid_v1.pkl
+!models/smearing_hybrid_v1.pkl
+# Tabelas e evidências da validação científica
+!docs/validacao_cientifica/**/*.csv
+!docs/validacao_cientifica/**/*.txt
+# Arquivos de dependências (o .gitignore da raiz ignora *.txt)
+!requirements*.txt
