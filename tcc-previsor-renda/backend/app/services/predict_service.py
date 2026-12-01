@@ -51,6 +51,8 @@ class PredictService:
             "observacao": (
                 "Estimativa gerada pelo modelo hibrido Mincer + CatBoost residual, "
                 "com retransformacao via smearing. O intervalo provavel e calculado "
-                "na escala logaritmica e convertido para renda mensal na escala original."
+                "na escala logaritmica e convertido para renda mensal na escala original. "
+                "Valores deflacionados pela propria base de treino (PNAD anual compatibilizada, "
+                "1992-2014); nao equivalem a reais correntes."
             ),
         }
