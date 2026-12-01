@@ -1,0 +1,340 @@
+{
+  "projeto": "Previsão de renda mensal — Mincer, CatBoost e híbrido",
+  "data_auditoria": "2026-12-01",
+  "legenda_status": {
+    "confirmado": "verificado diretamente em código, artefato ou recomputação",
+    "parcialmente confirmado": "apoiado em documentação incompleta",
+    "não confirmado": "não comprovado no repositório",
+    "inferido dos dados": "deduzido de padrões nos próprios dados"
+  },
+  "evidencias": [
+    {
+      "informacao": "Fonte dos microdados",
+      "valor": "PNAD anual (IBGE), microdados compatibilizados",
+      "fonte": "código de extração",
+      "caminho": "ml_pipeline/src/config/settings.py; ml_pipeline/src/data/extract_bigquery_merged_v3.py",
+      "status": "confirmado",
+      "observacoes": "Não é a PNAD Contínua (br_ibge_pnadc)."
+    },
+    {
+      "informacao": "Tabelas",
+      "valor": "basedosdados.br_ibge_pnad.microdados_compatibilizados_pessoa LEFT JOIN microdados_compatibilizados_domicilio ON id_domicilio",
+      "fonte": "consulta reconstruída",
+      "caminho": "docs/validacao_cientifica/resultados/consulta_sql_extracao_v3.sql",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Plataforma",
+      "valor": "Base dos Dados / Google BigQuery",
+      "fonte": "código",
+      "caminho": "ml_pipeline/src/data/extract_bigquery_merged_v3.py",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Filtros da consulta",
+      "valor": "idade >= 18; trabalhou_semana = '1'; ORDER BY RAND() LIMIT 200000 (sem semente, sem pesos)",
+      "fonte": "consulta reconstruída",
+      "caminho": "docs/validacao_cientifica/resultados/consulta_sql_extracao_v3.sql",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Período de referência",
+      "valor": "19 edições: 1992, 1993, 1995, 1997-1999, 2001-2009, 2011-2014",
+      "fonte": "prefixo de id_domicilio validado pelo código de UF (100% com TO->GO)",
+      "caminho": "docs/validacao_cientifica/resultados/auditoria_dados.json; docs/validacao_cientifica/resultados/distribuicao_anos.csv",
+      "status": "confirmado",
+      "observacoes": "2015 extraído, mas com alvo 100% nulo."
+    },
+    {
+      "informacao": "Coluna ano na tabela",
+      "valor": "Existe 'ano'; não existe 'trimestre'",
+      "fonte": "documentação do esquema",
+      "caminho": "docs/referencias/bigquery/br_ibge_pnad.md",
+      "status": "confirmado",
+      "observacoes": "Contradiz o relatório V8 ('tabela não possui colunas temporais')."
+    },
+    {
+      "informacao": "Base monetária do deflator",
+      "valor": "outubro de 2012",
+      "fonte": "documentação do esquema (tabela domicílio)",
+      "caminho": "docs/referencias/bigquery/br_ibge_pnad.md (linha 75)",
+      "status": "parcialmente confirmado",
+      "observacoes": "A tabela de pessoas não explicita a base."
+    },
+    {
+      "informacao": "Data da extração V3",
+      "valor": "20/02/2026",
+      "fonte": "metadado do arquivo",
+      "caminho": "data/processed/v3/pnad_merged_v3.parquet",
+      "status": "não confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Registros extraídos",
+      "valor": 200000,
+      "fonte": "arquivo",
+      "caminho": "docs/validacao_cientifica/resultados/contagens_pipeline.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Registros com alvo válido",
+      "valor": 175455,
+      "fonte": "recontagem",
+      "caminho": "docs/validacao_cientifica/resultados/contagens_pipeline.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Registros após recorte 1%-99%",
+      "valor": 172003,
+      "fonte": "recontagem",
+      "caminho": "docs/validacao_cientifica/resultados/contagens_pipeline.csv",
+      "status": "confirmado",
+      "observacoes": "Limites R$ 56,00 e R$ 9.466,00."
+    },
+    {
+      "informacao": "Treino / validação / teste",
+      "valor": "120402 / 25800 / 25801",
+      "fonte": "arquivos parquet",
+      "caminho": "docs/validacao_cientifica/resultados/contagens_pipeline.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Colunas",
+      "valor": "18 extraídas; 24 após engenharia de atributos",
+      "fonte": "arquivos parquet",
+      "caminho": "docs/validacao_cientifica/resultados/inventario_colunas.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Variável-alvo",
+      "valor": "renda_mensal_ocupacao_principal_deflacionado",
+      "fonte": "settings.py",
+      "caminho": "ml_pipeline/src/config/settings.py",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Divisão",
+      "valor": "70/15/15, train_test_split em duas etapas, estratificação por pd.qcut(alvo, 5), seed 42, sem agrupamento por domicílio",
+      "fonte": "código",
+      "caminho": "ml_pipeline/src/data/make_splits_v3.py",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Hash de conteúdo do teste",
+      "valor": "9630ddbb831589d2dd50c586b7201ab5",
+      "fonte": "recomputado",
+      "caminho": "docs/validacao_cientifica/resultados/hashes_artefatos.csv",
+      "status": "confirmado",
+      "observacoes": "Igual ao documentado."
+    },
+    {
+      "informacao": "SHA-256 test.parquet",
+      "valor": "efd33377ae8a75f5d671538a035e314c5be3c4ef9034eb1cfd6c3e1b28601210",
+      "fonte": "recomputado",
+      "caminho": "docs/validacao_cientifica/resultados/hashes_artefatos.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Identidade das partições entre V5 e versões posteriores",
+      "valor": "Métricas de validação do artefato V5 reproduzidas exatamente com validation.parquet atual",
+      "fonte": "recomputação",
+      "caminho": "models/catboost_v5_global.joblib",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Atributos CatBoost V5",
+      "valor": "16 originais (10 categóricos)",
+      "fonte": "artefato",
+      "caminho": "models/catboost_v5_global.joblib",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Hiperparâmetros CatBoost V5",
+      "valor": "iterations 2000; árvores 1982; depth 8; lr 0.03; RMSE; seed 42; l2 3; od_wait 100; MVS 0.8; border 254",
+      "fonte": "artefato (get_all_params)",
+      "caminho": "models/catboost_v5_global.joblib",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Alvo CatBoost V5",
+      "valor": "log1p(renda)",
+      "fonte": "código + settings",
+      "caminho": "ml_pipeline/src/models/train_catboost_v5_global.py",
+      "status": "confirmado",
+      "observacoes": "Avaliação trata a saída como log(y); efeito desprezível."
+    },
+    {
+      "informacao": "Smearing CatBoost V5",
+      "valor": 1.0,
+      "fonte": "artefato",
+      "caminho": "models/catboost_v5_global.joblib",
+      "status": "confirmado",
+      "observacoes": "ENABLE_SMEARING=False; relatórios afirmavam correção aplicada."
+    },
+    {
+      "informacao": "Especificação Mincer reportada",
+      "valor": "OLS: log y ~ anos_estudo + experiencia_aprox + idade² + sexo + regiao + carteira (com categoria nula)",
+      "fonte": "artefato",
+      "caminho": "models/mincer_hybrid_v1.pkl",
+      "status": "confirmado",
+      "observacoes": "É o estágio estrutural do híbrido; não é artifacts/mincer_v1."
+    },
+    {
+      "informacao": "Smearing Mincer / híbrido",
+      "valor": 1.2538881184354627,
+      "fonte": "artefato",
+      "caminho": "models/smearing_hybrid_v1.pkl",
+      "status": "confirmado",
+      "observacoes": "Calculado com resíduos do estágio Mincer; Duan dos resíduos finais = 1.1739."
+    },
+    {
+      "informacao": "Hiperparâmetros CatBoost residual",
+      "valor": "iterations 1000; árvores 1000 (limite atingido); depth 8; lr 0.05; RMSE; seed 42; l2 3; od_wait 100; 22 atributos",
+      "fonte": "artefato",
+      "caminho": "models/catboost_residual_v1.cbm",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Modelo usado pela API",
+      "valor": "Híbrido V1",
+      "fonte": "código",
+      "caminho": "backend/app/services/model_loader.py",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Métricas CatBoost V5 (teste)",
+      "valor": "R² log 0.5913; R² 0.4635; RMSE 934.09; MAE 482.82",
+      "fonte": "recomputação",
+      "caminho": "docs/validacao_cientifica/resultados/metricas_reproduzidas.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Métricas Híbrido V1 (teste)",
+      "valor": "R² log 0.5889; R² 0.4906; RMSE 910.17; MAE 528.32",
+      "fonte": "recomputação",
+      "caminho": "docs/validacao_cientifica/resultados/metricas_reproduzidas.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Métricas Mincer (teste)",
+      "valor": "R² log 0.4415; R² 0.3513; RMSE 1027.06; MAE 592.63",
+      "fonte": "recomputação (estágio estrutural do híbrido)",
+      "caminho": "docs/validacao_cientifica/resultados/comparacao_pareada_subconjunto.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Métricas com Duan consistente",
+      "valor": "V5: R² 0.4957, RMSE 905.55, MAE 504.39; Híbrido: R² 0.4937, RMSE 907.37, MAE 506.08",
+      "fonte": "recomputação",
+      "caminho": "docs/validacao_cientifica/resultados/sensibilidade_smearing.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Baselines",
+      "valor": "Média: R² -0.0001, RMSE 1275.28, MAE 802.16; Mediana: R² -0.1086, RMSE 1342.68, MAE 703.57",
+      "fonte": "recomputação",
+      "caminho": "docs/validacao_cientifica/resultados/baselines.csv",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "CV reportada originalmente",
+      "valor": "CatBoost 0.5816 ± 0.0047; Híbrido 0.5807 ± 0.0051 (R² log)",
+      "fonte": "replicação fiel dos scripts originais (protocolo A)",
+      "caminho": "docs/validacao_cientifica/resultados/cv_resumo.csv",
+      "status": "confirmado",
+      "observacoes": "Reproduzido exatamente. Protocolo corrigido (GroupKFold por domicílio, especificação final): CatBoost V5 0.5826 ± 0.0043; Híbrido 0.5805 ± 0.0047; Mincer 0.4395 ± 0.0063."
+    },
+    {
+      "informacao": "CV original usa id_domicilio como atributo",
+      "valor": "sim",
+      "fonte": "código",
+      "caminho": "ml_pipeline/src/models/cross_validate_catboost.py",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Sobreposição de domicílios treino-teste",
+      "valor": "1.121 domicílios; 1.129 linhas do teste (4,4%)",
+      "fonte": "recontagem",
+      "caminho": "docs/validacao_cientifica/resultados/auditoria_dados.json",
+      "status": "confirmado",
+      "observacoes": "Sem efeito nas métricas (sensibilidade)."
+    },
+    {
+      "informacao": "Duplicação de pessoas entre conjuntos",
+      "valor": "não verificável (sem identificador de pessoa)",
+      "fonte": "—",
+      "caminho": "docs/validacao_cientifica/resultados/auditoria_dados.json",
+      "status": "não confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Intervalo da API",
+      "valor": "exp(ŷ_log ± 1,96·0,5737)·1,2539; cobertura no teste 93,1%",
+      "fonte": "código + recomputação",
+      "caminho": "backend/app/services/predict_service.py; docs/validacao_cientifica/resultados/cobertura_intervalos.csv",
+      "status": "confirmado",
+      "observacoes": "σ estimado nos resíduos do teste."
+    },
+    {
+      "informacao": "Códigos de raca_cor na base",
+      "valor": "0 indígena, 2 branca, 4 preta, 6 amarela, 8 parda",
+      "fonte": "frequências e rendas medianas",
+      "caminho": "docs/validacao_cientifica/resultados/auditoria_dados.json",
+      "status": "inferido dos dados",
+      "observacoes": "Coerente com a codificação da PNAD anual; confirmar no dicionário oficial."
+    },
+    {
+      "informacao": "Códigos de posicao_ocupacao na base",
+      "valor": "1 empregado, 2 conta própria, 3 empregador",
+      "fonte": "cruzamento com carteira e renda",
+      "caminho": "docs/validacao_cientifica/resultados/auditoria_dados.json",
+      "status": "inferido dos dados",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Códigos de ultimo_grau_frequentado",
+      "valor": "4 fundamental regular, 5 médio regular, 6 superior, 7 pós (1-3 sistema antigo; 8-9 outros)",
+      "fonte": "cruzamento com anos de estudo",
+      "caminho": "docs/validacao_cientifica/resultados/auditoria_dados.json",
+      "status": "inferido dos dados",
+      "observacoes": ""
+    },
+    {
+      "informacao": "Testes automatizados da API",
+      "valor": "14 testes, 14 aprovados",
+      "fonte": "execução",
+      "caminho": "backend/tests/test_api.py",
+      "status": "confirmado",
+      "observacoes": ""
+    },
+    {
+      "informacao": "CV corrigida na escala original (Duan por fold)",
+      "valor": "CatBoost V5 R² 0.4790 ± 0.0098, RMSE 893.82, MAE 499.75; Híbrido R² 0.4771 ± 0.0097, RMSE 895.40, MAE 501.30",
+      "fonte": "protocolo B",
+      "caminho": "docs/validacao_cientifica/resultados/cv_resumo.csv",
+      "status": "confirmado",
+      "observacoes": "CatBoost V5 > Híbrido em R² log nos 5 folds."
+    }
+  ]
+}
