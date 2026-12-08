@@ -1,0 +1,20 @@
+# Blueprint do Render: frontend + API do Previsor de Renda num único
+# Web Service gratuito (Docker). Documentação: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: previsor-renda
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: tcc-previsor-renda
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - tcc-previsor-renda/backend/**
+        - tcc-previsor-renda/frontend/**
+        - tcc-previsor-renda/models/**
+        - tcc-previsor-renda/requirements.txt
+        - tcc-previsor-renda/Dockerfile.render

@@ -1,6 +1,9 @@
-# backend/app/main.py
+import os
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from backend.app.api.predict import router as predict_router
 
@@ -21,5 +24,11 @@ app.add_middleware(
 def health():
     return {"status": "ok"}
 
-# ⬇️ ESTA LINHA É O QUE ESTAVA FALTANDO
 app.include_router(predict_router)
+
+# Deploy em serviço único (Render): quando FRONTEND_DIST aponta para o build
+# do Vite, a própria API serve o frontend na raiz. Montado por último para que
+# /predict, /health, /docs e /openapi.json tenham precedência.
+_frontend_dist = os.getenv("FRONTEND_DIST")
+if _frontend_dist and Path(_frontend_dist).is_dir():
+    app.mount("/", StaticFiles(directory=_frontend_dist, html=True), name="frontend")

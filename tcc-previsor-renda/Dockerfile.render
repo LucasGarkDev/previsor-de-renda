@@ -1,0 +1,41 @@
+# Imagem única para o Render (plano Free): compila o frontend e o serve
+# junto com a API FastAPI na mesma URL. Para desenvolvimento local com dois
+# contêineres, use docker-compose.yml (Dockerfile.backend + Dockerfile.frontend).
+
+FROM node:20-alpine AS frontend
+
+WORKDIR /frontend
+
+COPY frontend/package*.json ./
+RUN npm ci
+
+COPY frontend ./
+# "/" faz o frontend chamar /predict na mesma origem
+ENV VITE_API_URL=/
+RUN npm run build
+
+
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    FRONTEND_DIST=/app/frontend_dist \
+    PORT=10000
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY backend ./backend
+COPY models ./models
+COPY --from=frontend /frontend/dist ./frontend_dist
+
+EXPOSE 10000
+
+# O Render injeta PORT; um único worker cabe nos 512 MB do plano Free
+CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT} --workers 1"]

@@ -107,6 +107,25 @@ VITE_API_URL=http://127.0.0.1:8000 npm run dev   # http://localhost:5173
 docker compose up --build    # frontend em http://localhost:8080, API em http://localhost:8000
 ```
 
+### Deploy no Render (plano gratuito)
+
+O [`render.yaml`](../render.yaml) da raiz do repositório cria um único Web Service
+gratuito a partir de [`Dockerfile.render`](Dockerfile.render). A imagem compila o
+frontend e a própria API o serve na raiz (variável `FRONTEND_DIST`), junto com
+`/predict`, `/health` e `/docs`, na mesma URL.
+
+Para criar o serviço, abra
+`https://dashboard.render.com/blueprint/new?repo=https://github.com/LucasGarkDev/previsor-de-renda`,
+escolha a branch e clique em *Apply*. No plano gratuito, o serviço hiberna após
+15 minutos sem acesso e leva cerca de 1 minuto para voltar.
+
+Para testar a mesma imagem localmente:
+
+```bash
+docker build -f Dockerfile.render -t previsor-renda-render .
+docker run -p 10000:10000 previsor-renda-render   # http://localhost:10000
+```
+
 ### Uso da API
 
 ```bash
